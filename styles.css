@@ -1,0 +1,280 @@
+         :root {
+                    --color-primary: #003366; /* Azul Marino Oscuro */
+                    --color-accent: #00BFFF; /* Azul Claro/Turquesa */
+                    --color-light-bg: #F5F5F5;
+                    --color-white: #FFFFFF;
+                    --font-heading: 'Montserrat', sans-serif;
+                    --font-body: 'Open Sans', sans-serif;
+        }
+
+        /* ESTILOS GLOBALES REQUERIDOS (TOMADOS DE TU PÁGINA PRINCIPAL) */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body { 
+            font-family: var(--font-body); 
+            color: #333; line-height: 1.6; 
+            background-color: var(--color-light-bg); 
+        }
+
+        h1, h2, h3 { 
+            font-family: var(--font-heading);
+             color: var(--color-primary); 
+        }
+
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 20px; 
+        }
+
+        a { 
+            text-decoration: none; 
+            color: var(--color-primary); 
+        }
+
+        /* HEADER  */
+        .header {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 10px 0;
+            transition: all 0.3s ease;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+        }
+        .logo i {
+            margin-right: 10px;
+            color: var(--color-accent);
+            font-size: 1.2em;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+        }
+        .nav ul li {
+            margin-left: 25px;
+        }
+        .nav ul li a {
+            color: var(--color-white);
+            font-weight: 600;
+            padding: 5px 0;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            position: relative;
+        }
+        .nav ul li a:hover, .nav ul li a.active {
+            color: var(--color-accent);
+        }
+        .nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 3px;
+            background-color: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+        .nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button { 
+            background-color: var(--color-accent); 
+            color: var(--color-primary); 
+            padding: 8px 15px; 
+            border-radius: 5px; 
+            font-weight: 700; 
+            transition: transform 0.3s; 
+        }
+        .cta-button:hover { 
+            transform: translateY(-2px); 
+        }
+
+        
+        /* 1. HERO ESPECÍFICO DE CARRERA */
+        .hero-carrera {
+            padding-top: 84px; 
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: linear-gradient(rgba(0,51,102,0.85), rgba(0,51,102,0.85)), 
+                              url('https://heraldodemexico.com.mx/u/fotografias/m/2022/5/24/f895x400-517711_568871_5050.jpg'); /* Imagen de TI/código */
+            background-position: center;
+            background-size: cover;
+            text-align: center;
+            color: var(--color-white);
+            animation: fadeIn 1s ease-out;
+        }
+        .hero-content-carrera h1 {
+            color: var(--color-accent);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+        }
+        .hero-content-carrera p {
+            font-size: clamp(1rem, 1.5vw, 1.4rem);
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-weight: 400;
+        }
+
+        /* 2. LAYOUT DE DOBLE COLUMNA */
+        .layout-columns {
+            display: flex;
+            gap: 30px;
+            padding: 40px 0;
+        }
+        .col-content {
+            flex: 2; /* Columna principal más grande */
+        }
+        .col-sidebar {
+            flex: 1; /* Columna lateral más pequeña */
+            position: sticky; /* Fija la barra lateral */
+            top: 100px; /* Separación del header */
+            align-self: flex-start; /* Evita que se estire */
+        }
+
+        /* 3. PERFIL DEL EGRESADO DESTACADO */
+        .highlight-box {
+            background-color: var(--color-white);
+            padding: 30px;
+            border-left: 6px solid var(--color-accent);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border-radius: 8px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+        .highlight-box h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+        }
+        .highlight-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .highlight-box li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+        .highlight-box li i {
+            color: var(--color-accent);
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        /* 4. TABS/PESTAÑAS */
+        .tabs-area { margin-bottom: 30px; }
+        .tabs-nav {
+            display: flex;
+            border-bottom: 3px solid #ddd;
+        }
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        .tab:hover { color: var(--color-primary); }
+        .tab.active-tab {
+            color: var(--color-primary);
+            border-bottom: 3px solid var(--color-accent);
+        }
+        .tab-content {
+            display: none;
+            padding: 30px;
+            background-color: var(--color-white);
+            border-radius: 0 8px 8px 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease-out; }
+        
+        .tab-content h3 { margin-bottom: 20px; color: var(--color-accent); }
+        .tab-content img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); }
+        .tab-content p a { font-weight: bold; color: var(--color-primary); }
+
+        /* 5. SIDEBAR / CTA STICKY */
+        .info-box, .cta-box, .testimonial-box {
+            background-color: var(--color-white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .info-box p { margin-bottom: 10px; font-size: 0.95em; }
+        .info-box i { color: var(--color-accent); margin-right: 8px; }
+
+        .cta-box h3 { text-align: center; margin-bottom: 15px; }
+        .cta-button-lg {
+            display: block;
+            text-align: center;
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+            padding: 12px 15px;
+            border-radius: 5px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            transition: background-color 0.3s;
+        }
+        .cta-button-lg:hover { background-color: #008CBA; color: var(--color-white); }
+        .btn-secondary-descarga {
+            display: block;
+            text-align: center;
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        .btn-secondary-descarga:hover { background-color: var(--color-primary); color: var(--color-white); }
+
+        /* Testimonios */
+        .testimonial-box { background-color: #f0f8ff; border: 1px solid #cceeff; }
+        .testimonial-box p { font-style: italic; margin-bottom: 10px; color: #555; }
+        .testimonial-box cite { display: block; text-align: right; font-weight: 600; color: var(--color-primary); }
+
+        /* ANIMACIONES */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* RESPONSIVIDAD */
+        @media (max-width: 992px) {
+            .layout-columns {
+                flex-direction: column; /* Apilar en dispositivos pequeños */
+            }
+            .col-sidebar {
+                position: static; /* Deshabilitar sticky en móvil */
+                top: auto;
+            }
+        }

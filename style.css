@@ -1,0 +1,349 @@
+        :root {
+            --color-primary: #003366; /* Azul Marino Oscuro */
+            --color-accent: #00BFFF; /* Azul Claro/Turquesa */
+            --color-light-bg: #F5F5F5;
+            --color-white: #FFFFFF;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: #333;
+            line-height: 1.6;
+            background-color: var(--color-light-bg);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--color-primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+        }
+
+        .header {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 10px 0;
+            transition: all 0.3s ease;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+        }
+        .logo i {
+            margin-right: 10px;
+            color: var(--color-accent);
+            font-size: 1.2em;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+        }
+        .nav ul li {
+            margin-left: 25px;
+        }
+        .nav ul li a {
+            color: var(--color-white);
+            font-weight: 600;
+            padding: 5px 0;
+            transition: color 0.3s ease, border-bottom 0.3s ease;
+            position: relative;
+        }
+        .nav ul li a:hover, .nav ul li a.active {
+            color: var(--color-accent);
+        }
+        .nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 3px;
+            background-color: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+        .nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .cta-button:hover {
+            background-color: #008CBA;
+            color: var(--color-white);
+            transform: translateY(-2px);
+        }
+
+        .hero{
+          padding-top: 84px; /* espacio por header fijo */
+          min-height: 420px;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          background-image: url('https://heraldodemexico.com.mx/u/fotografias/m/2022/5/24/f895x400-517711_568871_5050.jpg');
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: cover;
+          position: relative;
+        }
+        .hero::before{
+          content:'';
+          position:absolute;
+          inset:0;
+          background: rgba(0,51,102,0.6);
+        }
+        .hero-content{
+          position:relative;
+          z-index:2;
+          color:var(--color-white);
+          text-align:center;
+          max-width: 920px;
+          margin: 0 18px;
+          animation: fadeInSlideUp .9s ease both;
+        }
+        .hero-content h1{
+          font-family:var(--font-heading);
+          color: var(--color-accent);
+          font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+          margin-bottom: 8px;
+        }
+        .hero-content p{
+          font-size: clamp(.95rem, 1.2vw, 1.2rem);
+          margin-bottom: 16px;
+          color: rgba(255,255,255,0.95);
+        }
+        .hero-cta{
+          display:inline-block;
+          background: var(--color-accent);
+          color: var(--color-primary);
+          padding: 10px 20px;
+          border-radius: 8px;
+          font-weight:700;
+          text-decoration:none;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+        .academic-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .card {
+            background-color: var(--color-white);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: calc(25% - 20px);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        .card:hover {
+            transform: translateY(-5px); /* Animación de elevación */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .card-img {
+          width: 62%;
+          height: 150px;      /* altura fija para cards uniformes */
+          object-fit: cover;  /* cubre todo, recortando si hace falta */
+          object-position: center; /* centra el recorte */
+          display: block;
+          border-radius: 6px 6px 0 0; /* si quieres esquinas redondeadas */
+          margin: auto;
+        }
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+        .card-content {
+            padding: 20px;
+            text-align: center;
+        }
+        .card-content h3 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            min-height: 40px;
+        }
+        .card-content p {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .card-content .btn-details {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        .card-content .btn-details:hover {
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+        }
+
+        .footer {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin: 20px;
+        }
+        .footer-column h4 {
+            color: var(--color-accent);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .footer-column h4::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--color-accent);
+            margin-top: 5px;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column li {
+            margin-bottom: 8px;
+        }
+        .footer-column a {
+            color: var(--color-white);
+            transition: color 0.3s ease;
+        }
+        .footer-column a:hover {
+            color: var(--color-accent);
+        }
+
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85em;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Enlaces Sociales */
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.5em;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .social-links a:hover {
+            color: var(--color-accent);
+            transform: translateY(-3px);
+        }
+        /*Responsividad*/
+
+        @keyframes fadeInSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav ul {
+                padding: 10px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav ul li {
+                margin: 5px 10px;
+            }
+            .hero {
+                height: 400px;
+                text-align: center;
+                padding-top: 100px;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            .hero-content h1 {
+                font-size: 2em;
+            }
+            .academic-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card {
+                width: 60%;
+            }
+            .card-img{
+                width: 40%;
+            }
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-column {
+                text-align: center;
+                min-width: 90%;
+            }
+            .footer-column h4::after {
+                margin: 5px auto 0;
+            }
+        }
